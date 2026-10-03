@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-ground="sage" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stride: evidence-based employee growth workspace for teams</title>
+<meta name="description" content="Stride connects versioned role frameworks, goals, verified work evidence, coaching notes, and auditable reviews without single numeric ratings.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Stride: evidence-based employee growth workspace for teams">
+<meta property="og:description" content="Connect role expectations, work evidence, coaching notes, and review cycles with human-approved AI summaries.">
+<meta property="og:image" content="/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f7f9f8">
+<!-- <link rel="canonical" href="https://stride.example/"> -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400..600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/system.css">
+<link rel="stylesheet" href="/assets/ui/cards.css">
+<link rel="stylesheet" href="/assets/motion/motion.css">
+<link rel="stylesheet" href="/assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="/assets/layout/layout.css">
+<link rel="stylesheet" href="/assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #f7f9f8; --p-surface: #ebf0ee; --p-ink: #0d2a2f; --p-muted: #2f737d;
+  --p-accent: #06626e; --p-accent-ink: #f7f9f8; --p-action: #06626e; --p-action-ink: #f7f9f8;
+  --p-inv-bg: #0d2a2f; --p-inv-surface: #173a40; --p-inv-ink: #f7f9f8; --p-inv-muted: #c1d0d2;
+  --p-inv-accent: #f7f9f8; --p-inv-accent-ink: #06525c; --p-inv-action: #f7f9f8; --p-inv-action-ink: #06525c;
+  --font-display: "Funnel Display", system-ui, sans-serif;
+  --font-text: "Funnel Sans", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+  --ly-scale: 0.98;
+}
+</style>
+<link rel="stylesheet" href="/assets/ui/base.css">
+<link rel="stylesheet" href="/assets/ui/window/fragment.css">
+<link rel="stylesheet" href="/assets/ui/cursor/fragment.css">
+<link rel="stylesheet" href="/assets/ui/doc/fragment.css">
+<link rel="stylesheet" href="/assets/ui/files/fragment.css">
+<link rel="stylesheet" href="/assets/ui/toggles/fragment.css">
+<link rel="stylesheet" href="/assets/ui/notify/fragment.css">
+<link rel="stylesheet" href="/assets/ui/checklist/fragment.css">
+<link rel="stylesheet" href="/assets/ui/search/fragment.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="/assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="/assets/moments/moments.js">
+<link rel="modulepreload" href="/assets/moments/lib.js">
+<link rel="modulepreload" href="/assets/moments/liquid-type/moment.js">
+<style>
+  .ui { --u-muted: #265f68; --u-soft: var(--u-muted); }
+
+  #hero .hero-visual {
+    background:
+      radial-gradient(70% 60% at 18% 12%, color-mix(in oklab, var(--ground-surface) 84%, white), transparent 70%),
+      radial-gradient(60% 50% at 90% 100%, color-mix(in oklab, var(--ground-bg) 78%, var(--ground-accent)), transparent 70%),
+      var(--ground-bg);
+  }
+  #hero .hero-visual .stage { --fade-h: 32px; }
+  #hero .hero-visual .ui-win__cols,
+  #hero .hero-visual .ui-win__row { grid-template-columns: 24px 104px minmax(0, 1fr) 104px; padding-right: 48px; }
+  #hero .hero-visual .ui-win__age { display: none; }
+  #hero .hero-visual .ui-win__cols span:last-child { display: none; }
+  @media (max-width: 1023px) {
+    #hero .hero-visual > .stage > .at-over { display: none; }
+    #hero .hero-visual .at-corner { left: 50%; right: auto; transform: translateX(-50%); width: min(600px, calc(100% - 40px)); }
+    #hero .hero-visual .ui-win { width: 100%; }
+  }
+  @media (max-width: 639px) {
+    #hero .hero-visual { min-height: 220px; }
+    #hero .hero-visual .at-corner { left: 50%; right: auto; top: 12px; transform: translateX(-50%); width: calc(100% - 24px); }
+    #hero .hero-visual .ui-win__cols,
+    #hero .hero-visual .ui-win__row { grid-template-columns: 20px 92px minmax(0, 1fr) 76px; padding-right: 12px; gap: 6px; }
+    #hero .hero-visual .ui-win__row:nth-child(n+4) { display: none; }
+  }
+
+  .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+  .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+  .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+  .app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+  .app > .app__pane > .ui-doc { width: 100%; min-height: 100%; padding: 24px 232px 0 24px; }
+  .app > .app__pane > .ui-doc > .ui-doc__note { right: 20px; top: 24px; }
+  .app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; z-index: 3; }
+  @media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+  @media (max-width: 1023px) {
+    .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+    .app > .app__pane--list { max-height: 252px; }
+    .app > .app__pane--list::after { display: none; }
+    .app .ui-win__side { display: none; }
+    .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
+    .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+  }
+  @media (max-width: 639px) {
+    .app.ui { grid-template-rows: minmax(0, 1fr); margin-top: var(--s-5); }
+    .app > .app__pane--list { display: none; }
+    .app > .app__pane + .app__pane { border-top: 0; }
+    .app > .app__pane::after { display: none; }
+    .app > .app__pane > .ui-doc { padding: 16px; }
+    .app > .app__pane > .ui-doc > .ui-doc__page > .ui-doc__text:nth-of-type(n+5) { display: none; }
+    .app > .app__pane > .ui-doc > .ui-doc__note { position: static; width: 100%; margin-top: 12px; }
+  }
+
+  #statement .statement-box { display: grid; gap: var(--s-6); justify-items: stretch; align-content: start; }
+  #statement .mo-lt__type { font-family: var(--font-display); font-weight: var(--display-weight); }
+  #statement .statement-row { align-items: baseline; }
+  #statement .statement-pillars { width: 100%; margin-top: var(--s-5); row-gap: var(--s-5); }
+  #statement .statement-pillars > div { display: grid; gap: var(--s-2); align-content: start; padding-top: var(--s-5); border-top: 1px solid var(--line); }
+  #statement .statement-pillars h3 { font-family: var(--font-text); font-weight: 500; font-size: var(--t-card); line-height: 1.3; letter-spacing: -0.01em; }
+  #statement .statement-pillars p { font-size: var(--t-body); color: var(--ink); }
+  @media (max-width: 1023px) {
+    #statement .statement-pillars > div { grid-column: 1 / -1; }
+  }
+  @media (max-width: 639px) {
+    #statement .statement-box { gap: var(--s-3); }
+    #statement .statement-row { row-gap: var(--s-2); }
+    #statement .statement-pillars { margin-top: var(--s-2); row-gap: var(--s-3); }
+    #statement .statement-pillars > div { padding-top: var(--s-3); gap: var(--s-1); }
+  }
+
+  #features.ground-surface { padding-bottom: var(--padt); }
+  #features .card { --c-text: var(--ink); }
+  #features .panel { --p-h: 320px; }
+  #features .stage { --fade-h: 32px; }
+  @media (min-width: 1024px) and (max-width: 1279px) { #features .panel { --p-h: 232px; } }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    #features .card { grid-column: 1 / -1; }
+    #features .panel { --p-h: 172px; }
+  }
+  @media (min-width: 820px) and (max-width: 1023px) {
+    #features .panel { --p-h: 232px; }
+  }
+  @media (max-width: 639px) {
+    #features .section-head { margin-bottom: var(--s-4); }
+    #features .card.card--open > .panel { margin-top: var(--s-3); }
+    #features .panel { --p-h: 118px; }
+    #features > .wrap > .grid:last-child .panel { --p-h: 176px; }
+    #features .ui-tg:nth-child(n+4) { display: none; }
+    #features .ui-note { padding: 8px 10px; }
+    #features .ui-note:nth-child(n+3) { display: none; }
+    #features .ui-check:nth-child(n+4) { display: none; }
+  }
+
+  .gov-facts { display: grid; gap: var(--s-3); margin: 0; padding: 0; }
+  .gov-facts li { padding-top: var(--s-3); border-top: 1px solid var(--line); font-size: var(--t-body); color: var(--ink); }
+  .gov-facts li strong { font-weight: 500; }
+  @media (min-width: 1024px) {
+    #governance .wrap.grid { grid-template-rows: minmax(0, 1fr); }
+  }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    #governance .at-rise { top: auto; bottom: 24px; }
+  }
+  #governance .stage { --fade-h: 32px; }
+  #governance .ui-search__t { color: var(--u-ink); font-size: 15px; }
+  #governance .ui-search__m { font-size: 15px; }
+  @media (max-width: 639px) {
+    #governance .split-col { gap: var(--s-3); }
+    #governance .gov-facts { gap: var(--s-2); }
+    #governance .gov-facts li { padding-top: var(--s-2); }
+    #governance .frame--split { --ratio: 0px; min-height: 176px; padding: var(--s-3); }
+    #governance .ui-search__row:nth-child(n+3) { display: none; }
+  }
+
+  #faq.bg-band { --g-screen: 100svh; --g-noise-soft: linear-gradient(transparent, transparent); display: block; padding-top: var(--padt); padding-bottom: calc(var(--padb) + var(--bar)) !important; }
+  @media (min-width: 640px) { #faq .faq__item { padding: var(--s-6) 0; } }
+  @media (max-width: 1023px) { #faq .section-head { margin-bottom: var(--s-4); } }
+  @media (max-width: 639px) {
+    #faq .faq__item { padding: var(--s-3) 0; }
+  }
+
+  .close__word { line-height: 1; overflow: visible; }
+  @media (max-width: 639px) {
+    footer.closing { padding-top: var(--s-7) !important; padding-bottom: calc(var(--s-5) + var(--bar)) !important; }
+    footer.closing > .wrap { row-gap: var(--s-3); }
+    footer.closing .closing__cta { gap: var(--s-3); }
+    footer.closing .close__word { font-size: clamp(40px, 13vw, 56px); }
+    footer.closing .closing__links { gap: var(--s-2); }
+    footer.closing .closing__links > .grid { row-gap: var(--s-2); }
+    footer.closing .footer__lede { font-family: var(--font-text); font-size: var(--t-small); line-height: 1.4; }
+  }
+</style>
+<style id="tone-60-30-10">
+/* 60-30-10: the ground (--bg) holds ~60%, ink, surface and the dark band ~30%, the accent ~10%:
+   one headline phrase, the buttons, links, one full accent band and the closing word. */
+.hl { color: var(--p-accent); }
+.footer--dark .hl, .ground-inverse .hl { color: color-mix(in oklab, var(--p-accent) 58%, #fff); background: none; }
+.link { color: var(--p-accent); }
+.ground-brand .link { color: var(--ink); }
+.footer--dark .close__word { color: color-mix(in oklab, var(--p-accent) 58%, #fff); }
+.ground-brand .btn--primary { box-shadow: none; }
+.footer--dark .link, .ground-inverse .link { color: var(--ink); }
+</style>
+<link rel="stylesheet" href="/assets/pages.css">
+</head>
+<body>
+<!-- type: software
+     deal: hero split, nav nav-centre, footer footer-dark, close close-word, rhythm surface-pairs, buttons arrow, mark wordmark, effect gradient-mesh (band) + fluted-glass (card), grounds hero bg-halo, faq bg-band, lit ground sage
+     moments: liquid-type (#statement) -->
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top">Stride</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="#workspace">Product <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Growth records</p>
+              <a href="/goals">Goals and milestones<span>Track qualitative and metric outcomes</span></a>
+              <a href="/evidence">Work evidence<span>Verify artifacts with source provenance</span></a>
+              <a href="/role-frameworks">Role frameworks<span>Versioned L3 to L6 competencies</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Cycles and coaching</p>
+              <a href="/coaching">Coaching notes<span>Separate shared and manager notes</span></a>
+              <a href="/reviews">Review cycles<span>Self-review, assessment, and responses</span></a>
+              <a href="/development-plans">Development plans<span>Scoped engineering growth actions</span></a>
+            </div>
+            <a class="menu-card span-3 start-10" href="/career-growth">
+              <div class="panel">
+                <div class="stage stage--fade-br">
+                  <div class="at-corner" style="--ax:20px;--ay:20px">
+                    <div class="ui ui-panel ui-checks" data-ui="checklist">
+                      <div class="ui-checks__head"><div class="ui-title">Senior L5 readiness</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>3 of 4</div></div>
+                      <div class="ui-checks__bar"><i data-checks-bar style="--k:0.75"></i></div>
+                      <ul class="ui-checks__list">
+                        <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Cross-service RFC</span></li>
+                        <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Multi-region failover</span></li>
+                        <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Peer PR mentoring</span></li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <span class="t-card">Career growth view</span>
+              <span class="t-small muted">Compare against target role expectations</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="/explore">Explore</a></div>
+      <div class="nav__item"><a class="nav__link" href="/pricing">Pricing</a></div>
+      <div class="nav__item"><a class="nav__link" href="/docs">Docs</a></div>
+      <div class="nav__item"><a class="nav__link" href="/about">About</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="/dashboard">Open workspace<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--split bg-halo" id="hero" data-enter aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="hero-text grid hero-split">
+        <div class="hero-copy span-6">
+          <p class="hero-notice"><b>10</b> competency categories · zero numeric ratings</p>
+          <h1 id="hero-h">Employee <span class="hl">growth workspace</span> for teams</h1>
+          <p class="hero__lead">Stride links versioned role frameworks, goals, verified work evidence, and coaching notes into auditable reviews. Built on Next.js 14 and PostgreSQL.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="/dashboard">Open workspace<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+            <a class="btn btn--secondary" href="/role-frameworks">View role frameworks</a>
+          </div>
+          <dl class="hero-facts">
+            <div><dt>Rating scale</dt><dd>5 descriptive states</dd></div>
+            <div><dt>AI oversight</dt><dd>Human approval required</dd></div>
+            <div><dt>Data rights</dt><dd>Full JSON DSAR export</dd></div>
+          </dl>
+        </div>
+        <div class="hero-visual frame span-6 start-7" role="img" aria-label="Stride evidence queue and an AI review draft waiting for manager approval">
+          <div class="stage stage--fade-br">
+            <div class="at-corner to-edge" style="--ax:36px;--ay:36px">
+              <div class="ui ui-panel ui-win" data-ui="window" data-open="Self reported" data-work="Reviewing" data-done="Verified">
+                <div class="ui-win__bar">
+                  <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="ui-win__crumb">Stride <i>/</i> <b>Work evidence</b></span>
+                  <span class="ui-spacer"></span>
+                  <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Filter</span><span class="ui-kbd">/</span></span>
+                </div>
+                <div class="ui-win__body">
+                  <nav class="ui-win__side" aria-hidden="true">
+                    <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 9h3l1 1.5h3l1-1.5h3"/><path d="M2.5 9 4 3.5h8L13.5 9v3.5h-11z"/></svg>Evidence<em>14</em></span>
+                    <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="6" r="2.5"/><path d="M3.5 13.5c.6-2.3 2.4-3.5 4.5-3.5s3.9 1.2 4.5 3.5"/></svg>Goals<em>6</em></span>
+                    <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg>Reviews<em>3</em></span>
+                    <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>Plans</span>
+                    <span class="ui-win__label">Frameworks</span>
+                    <span class="ui-win__nav"><span class="ui-win__hash">#</span>SWE L4</span>
+                    <span class="ui-win__nav"><span class="ui-win__hash">#</span>SWE L5</span>
+                  </nav>
+                  <div class="ui-win__main">
+                    <div class="ui-win__cols" aria-hidden="true"><span>Owner</span><span>Evidence item</span><span>Status</span><span>Age</span></div>
+                    <ul class="ui-win__rows">
+                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">ER</span><span class="ui-win__who">Elena Rostova</span><span class="ui-win__sub">Failover RFC</span><span class="ui-win__st" data-st>Verified</span><span class="ui-win__age">2d</span></li>
+                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">JR</span><span class="ui-win__who">Jordan Rivera</span><span class="ui-win__sub">Schema migration</span><span class="ui-win__st is-you" data-st>Peer check</span><span class="ui-win__age">3d</span></li>
+                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">AD</span><span class="ui-win__who">Amara Diallo</span><span class="ui-win__sub">Canary SLO spec</span><span class="ui-win__st" data-st>Verified</span><span class="ui-win__age">5d</span></li>
+                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">DK</span><span class="ui-win__who">David Kim</span><span class="ui-win__sub">L3 onboarding</span><span class="ui-win__st is-done" data-st>Verified</span><span class="ui-win__age">1w</span></li>
+                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">CB</span><span class="ui-win__who">Claire Bennett</span><span class="ui-win__sub">Lock fix RCA</span><span class="ui-win__st is-done" data-st>Verified</span><span class="ui-win__age">1w</span></li>
+                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">HP</span><span class="ui-win__who">Hannah Park</span><span class="ui-win__sub">API contract</span><span class="ui-win__st is-done" data-st>Verified</span><span class="ui-win__age">2w</span></li>
+                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">DB</span><span class="ui-win__who">Daniel Brooks</span><span class="ui-win__sub">Fault test suite</span><span class="ui-win__st is-done" data-st>Verified</span><span class="ui-win__age">2w</span></li>
+                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">NF</span><span class="ui-win__who">Nadia Farouk</span><span class="ui-win__sub">Queue ADR-08</span><span class="ui-win__st is-done" data-st>Verified</span><span class="ui-win__age">3w</span></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="at-over" style="--bx:24px;--by:32px" data-ui-loop>
+              <div class="ui ui-panel ui-cursor" data-ui="cursor">
+                <div class="ui-head">
+                  <span class="ui-agent" aria-hidden="true"></span>
+                  <div class="ui-title">Review synthesis draft</div>
+                  <span class="ui-spacer"></span>
+                  <span class="ui-chip ui-cursor__state" data-cur-state data-done="Adopted">Pending review</span>
+                </div>
+                <div class="ui-cursor__body">
+                  <div class="ui-cursor__text">Grounded in EV-204 (Failover RFC) and EV-219. Cross-team mentoring has one evidence gap.</div>
+                  <div class="ui-cursor__row">
+                    <span class="ui-cursor__ico" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg></span>
+                    <span class="ui-cursor__what"><span class="ui-cursor__name">Q4 Review Cycle · SWE L4</span><span class="ui-cursor__sub" data-cur-sub data-done="Saved to ReviewVersion v1">Requires manager sign-off</span></span>
+                    <span class="ui-cursor__amt">2 refs</span>
+                  </div>
+                </div>
+                <div class="ui-cursor__foot">
+                  <span class="ui-cursor__hint"><span class="ui-kbd">Ctrl</span><span class="ui-kbd">Enter</span></span>
+                  <span class="ui-spacer"></span>
+                  <button class="ui-btn ui-btn--ghost" type="button">Edit</button>
+                  <button class="ui-btn ui-cursor__go" type="button" data-cur-btn data-busy="Saving" data-done="Adopted"><span class="ui-spin ui-cursor__spin" aria-hidden="true"></span><svg class="ui-cursor__ok" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-cur-label>Approve draft</span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="workspace" aria-labelledby="workspace-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <h2 class="span-5" id="workspace-h">One workspace from goal to review</h2>
+        <div class="span-6 start-7 stack-4">
+          <p class="t-lead">Managers inspect linked deliverables, peer confirmations, and explicit evidence gaps side by side before finalizing any review assessment.</p>
+          <div><a class="link" href="/reviews">Review workflows</a></div>
+        </div>
+      </div>
+      <div class="ui app fill" role="img" aria-label="Stride goals and evidence list beside a Q4 review assessment citing evidence records and missing context" data-ui-pause-host>
+        <div class="app__pane app__pane--list">
+          <div class="ui ui-panel ui-win" data-ui="window" data-open="Proposed" data-work="In progress" data-done="Verified">
+            <div class="ui-win__bar">
+              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="ui-win__crumb">Core Platform <i>/</i> <b>Q4 Cycle</b></span>
+              <span class="ui-spacer"></span>
+              <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Search</span><span class="ui-kbd">/</span></span>
+            </div>
+            <div class="ui-win__body">
+              <nav class="ui-win__side" aria-hidden="true">
+                <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 9h3l1 1.5h3l1-1.5h3"/><path d="M2.5 9 4 3.5h8L13.5 9v3.5h-11z"/></svg>Reviews<em>9</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="6" r="2.5"/><path d="M3.5 13.5c.6-2.3 2.4-3.5 4.5-3.5s3.9 1.2 4.5 3.5"/></svg>Goals<em>12</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg>Coaching<em>4</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>Signed off</span>
+                <span class="ui-win__label">Views</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Evidence gaps</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Clarifications</span>
+              </nav>
+              <div class="ui-win__main">
+                <div class="ui-win__cols" aria-hidden="true"><span>Member</span><span>Deliverable or milestone</span><span>Verification</span><span>Ref</span></div>
+                <ul class="ui-win__rows">
+                  <li class="ui-win__row is-sel" data-row><span class="ui-avatar" data-tone="1">ER</span><span class="ui-win__who">Elena Rostova</span><span class="ui-win__sub">Multi-region failover RFC · System Design</span><span class="ui-win__st is-you" data-st>Verified</span><span class="ui-win__age">EV-204</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">JR</span><span class="ui-win__who">Jordan Rivera</span><span class="ui-win__sub">Transaction lock isolation · PR #814</span><span class="ui-win__st" data-st>Peer check</span><span class="ui-win__age">EV-219</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">AD</span><span class="ui-win__who">Amara Diallo</span><span class="ui-win__sub">Deployment canary thresholds · SLO doc</span><span class="ui-win__st is-done" data-st>Verified</span><span class="ui-win__age">EV-221</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">DK</span><span class="ui-win__who">David Kim</span><span class="ui-win__sub">Cross-squad API contract · L4 to L5</span><span class="ui-win__st" data-st>Gap noted</span><span class="ui-win__age">EV-226</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">CB</span><span class="ui-win__who">Claire Bennett</span><span class="ui-win__sub">Fault injection suite · 92% branch test</span><span class="ui-win__st is-done" data-st>Verified</span><span class="ui-win__age">EV-230</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">HP</span><span class="ui-win__who">Hannah Park</span><span class="ui-win__sub">Incident #42 root-cause review</span><span class="ui-win__st is-done" data-st>Verified</span><span class="ui-win__age">EV-234</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">DB</span><span class="ui-win__who">Daniel Brooks</span><span class="ui-win__sub">Junior pairing &amp; PR reviews (&lt;24h)</span><span class="ui-win__st" data-st>Peer check</span><span class="ui-win__age">EV-238</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">NF</span><span class="ui-win__who">Nadia Farouk</span><span class="ui-win__sub">Schema migration safety runbook</span><span class="ui-win__st is-done" data-st>Verified</span><span class="ui-win__age">EV-241</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">OM</span><span class="ui-win__who">Owen Murphy</span><span class="ui-win__sub">Telemetry pipeline latency reduction</span><span class="ui-win__st is-done" data-st>Verified</span><span class="ui-win__age">EV-245</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">SP</span><span class="ui-win__who">Samira Patel</span><span class="ui-win__sub">Developer runtime upgrade notes</span><span class="ui-win__st" data-st>Self reported</span><span class="ui-win__age">EV-249</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="app__pane app__pane--open" data-ui-loop>
+          <div class="ui ui-doc" data-ui="doc">
+            <article class="ui-doc__page">
+              <div class="ui-doc__label">Role Framework v1 · SWE II (L4) · Submitted Review</div>
+              <div class="ui-doc__title">Q4 Assessment — Elena Rostova</div>
+              <div class="ui-doc__text">System Design &amp; Architecture: Authored <mark class="ui-doc__mark is-on">EV-204 Multi-region failover RFC</mark> with explicit transactional boundaries and failure-mode isolation across primary and replica queues.</div>
+              <div class="ui-doc__text">Software Quality &amp; Testing: Delivered <mark class="ui-doc__mark" data-kind="Evidence gap" data-msg="Mentoring record has zero verified artifacts yet; marked Insufficient Evidence instead of penalized." data-where="Competency: Mentoring &amp; Knowledge Sharing">EV-230 fault-injection coverage</mark> and maintained zero production regression escapes across three scheduled release windows.</div>
+              <div class="ui-doc__text">AI Advisory Summary (PENDING_REVIEW): Grounded in 2 manager-verified artifacts and 1 peer-confirmed pull request. Restricted manager coaching notes were excluded from prompt context.</div>
+              <div class="ui-doc__text">Missing Evidence Context: Mentoring &amp; Knowledge Sharing lacks documented pairing logs during Q4 due to sprint allocation constraints. Recommended development action: pair on Q1 onboarding module.</div>
+              <div class="ui-doc__text">Employee Response Options: Acknowledgement with Agreement, Acknowledgement Only, Clarification Note, Factual Correction, or Formal Disagreement — retained permanently in ReviewVersion v1.</div>
+              <div class="ui-doc__text">Audit Trail: Snapshot locked to RoleProfileVersion #1. Subsequent framework revisions will not retroactively re-score this assessment.</div>
+            </article>
+            <aside class="ui-doc__note ui-panel is-on" aria-live="polite">
+              <div class="ui-doc__kind"><span class="ui-doc__dot"></span><span data-doc-kind>Verified ref</span></div>
+              <div class="ui-doc__msg" data-doc-msg>Linked to RoleProfileVersion #1 and PR #814.</div>
+              <div class="ui-doc__where" data-doc-where>Source: MANAGER_VERIFIED</div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-brand" id="statement" aria-labelledby="statement-h">
+    <div class="wrap statement-box">
+      <p class="t-label muted">Core boundary</p>
+      <div data-moment="liquid-type">
+        <h2 class="mo-lt__type" id="statement-h">Evidence before ratings</h2>
+      </div>
+      <div class="grid statement-row">
+        <p class="t-lead span-7">Stride replaces opaque numerical employee rankings with observable role expectations, cited work records, and explicit missing-evidence gaps.</p>
+        <div class="span-4 start-9 statement-cta"><a class="link" href="/career-growth">Career growth view</a></div>
+      </div>
+      <div class="grid statement-pillars">
+        <div class="span-4">
+          <h3>Stride role frameworks</h3>
+          <p>Completed reviews stay locked to their cycle framework version.</p>
+        </div>
+        <div class="span-4">
+          <h3>Work evidence provenance</h3>
+          <p>Tracks self-reported, peer-confirmed, and manager-verified work across 13 types.</p>
+        </div>
+        <div class="span-4">
+          <h3>Stride human sign-off</h3>
+          <p>Advisory summaries cite authorized IDs and require manager review.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section g2 ground-surface" id="features" aria-labelledby="features-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="features-h">Built for transparent progression. <span class="muted">Every goal, coaching note, and review cites real work.</span></h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row card--open span-6">
+            <h3>Link work evidence to goals</h3>
+            <p>Attach design RFCs, pull requests, and incident postmortems directly to competency expectations with verification status.</p>
+            <div class="panel" data-fx="fluted-glass" data-fx-seed="11" data-fx-params='{"speed":0}'>
+              <div class="stage stage--fade-br">
+                <div class="at-corner wide" style="--ax:32px;--ay:36px;--w:620px" data-ui-loop>
+                  <div class="ui ui-files" data-ui="files" data-reading="Indexing {n} of {total}">
+                    <div class="ui-files__status"><span class="ui-dot"></span><span data-files-status>6 artifacts linked</span></div>
+                    <ul class="ui-files__grid">
+                      <li class="ui-file is-done">
+                        <span class="ui-file__icon"><img data-icon="github" src="/assets/icons/github.svg" alt=""></span>
+                        <span class="ui-file__name">PR #814 · Lock fix</span>
+                        <span class="ui-file__kind">GitHub</span>
+                        <span class="ui-file__bar"><i></i></span>
+                        <span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                      </li>
+                      <li class="ui-file is-done">
+                        <span class="ui-file__icon"><img data-icon="notion" src="/assets/icons/notion.svg" alt=""></span>
+                        <span class="ui-file__name">Failover RFC-042</span>
+                        <span class="ui-file__kind">Notion</span>
+                        <span class="ui-file__bar"><i></i></span>
+                        <span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                      </li>
+                      <li class="ui-file is-done">
+                        <span class="ui-file__icon"><img data-icon="google-docs" src="/assets/icons/google-docs.svg" alt=""></span>
+                        <span class="ui-file__name">Q4 Self Review</span>
+                        <span class="ui-file__kind">Google Docs</span>
+                        <span class="ui-file__bar"><i></i></span>
+                        <span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                      </li>
+                      <li class="ui-file is-done">
+                        <span class="ui-file__icon"><img data-icon="postgres" src="/assets/icons/postgres.svg" alt=""></span>
+                        <span class="ui-file__name">Schema audit log</span>
+                        <span class="ui-file__kind">PostgreSQL</span>
+                        <span class="ui-file__bar"><i></i></span>
+                        <span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                      </li>
+                      <li class="ui-file is-done">
+                        <span class="ui-file__icon"><img data-icon="pdf" src="/assets/icons/pdf.svg" alt=""></span>
+                        <span class="ui-file__name">Incident #19.pdf</span>
+                        <span class="ui-file__kind">PDF</span>
+                        <span class="ui-file__bar"><i></i></span>
+                        <span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                      </li>
+                      <li class="ui-file is-done">
+                        <span class="ui-file__icon"><img data-icon="md" src="/assets/icons/md.svg" alt=""></span>
+                        <span class="ui-file__name">ADR-08 Queue.md</span>
+                        <span class="ui-file__kind">Markdown</span>
+                        <span class="ui-file__bar"><i></i></span>
+                        <span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card card--row card--open span-6">
+            <h3>Review AI drafts with safeguards</h3>
+            <p>AI synthesis sanitizes untrusted inputs up to 4,000 characters, cites evidence IDs, and blocks automated promotion scoring.</p>
+            <div class="panel" data-fx="fluted-glass" data-fx-seed="23" data-fx-params='{"speed":0}'>
+              <div class="stage stage--fade-b">
+                <div class="at-right to-edge" style="--ax:32px;--ay:24px">
+                  <div class="ui ui-panel ui-toggles" data-ui="toggles">
+                    <div class="ui-head">
+                      <svg class="ui-icon ui-toggles__ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8 13 4v3.6c0 3-2.1 5.4-5 6.6-2.9-1.2-5-3.6-5-6.6V4z"/><path d="m5.8 8 1.6 1.6 3-3.2"/></svg>
+                      <div class="ui-title">AI advisory boundaries</div>
+                      <span class="ui-spacer"></span>
+                      <div class="ui-meta" data-tg-count>3 of 4 on</div>
+                    </div>
+                    <ul class="ui-toggles__list">
+                      <li class="ui-tg">
+                        <span class="ui-tg__text"><span class="ui-tg__label">Sanitize untrusted input</span><span class="ui-tg__sub">Strips prompt escape delimiters</span></span>
+                        <button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Sanitize untrusted input"><i></i></button>
+                      </li>
+                      <li class="ui-tg">
+                        <span class="ui-tg__text"><span class="ui-tg__label">Cite authorized evidence IDs</span><span class="ui-tg__sub">Cites AIEvidenceReference</span></span>
+                        <button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Cite authorized evidence IDs"><i></i></button>
+                      </li>
+                      <li class="ui-tg">
+                        <span class="ui-tg__text"><span class="ui-tg__label">Generate numeric scores</span><span class="ui-tg__sub">Disabled by NIST RMF policy</span></span>
+                        <button class="ui-switch" type="button" role="switch" aria-checked="false" aria-label="Generate numeric scores"><i></i></button>
+                      </li>
+                      <li class="ui-tg">
+                        <span class="ui-tg__text"><span class="ui-tg__label">Require human review</span><span class="ui-tg__sub">Starts as PENDING_REVIEW</span></span>
+                        <button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Require human review"><i></i></button>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="grid">
+        <article class="card card--row card--open span-6">
+          <h3>Share coaching notes in Stride</h3>
+          <p>Separate shared coaching notes from restricted manager logs, and let employees record clarifications or formal disputes.</p>
+          <div class="panel" data-fx="fluted-glass" data-fx-seed="37" data-fx-params='{"speed":0}'>
+            <div class="stage stage--fade-b">
+              <div class="at-rise fit" style="--fit-max:420px;--ax:max(24px, 50% - 210px);--ay:calc(100% - 228px);--ay-sm:20px">
+                <div class="ui ui-notify" data-ui="notify">
+                  <ul class="ui-notify__list" data-notify-list>
+                    <li class="ui-note"><span class="ui-agent ui-note__av" aria-hidden="true"></span><span class="ui-note__text"><span class="ui-note__title">Review response submitted<time>now</time></span><span class="ui-note__body">Clarification note saved</span></span><span class="ui-btn ui-btn--sm ui-note__btn">View</span></li>
+                    <li class="ui-note"><span class="ui-avatar ui-note__av" data-tone="2">DK</span><span class="ui-note__text"><span class="ui-note__title">David Kim verified EV-204<time>12m</time></span><span class="ui-note__body">Linked to System Design expectation</span></span></li>
+                    <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Coaching follow-up scheduled<time>1h</time></span><span class="ui-note__body">Shared notes updated for bi-weekly 1:1</span></span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card card--row card--open span-6">
+          <h3>Track development plan actions</h3>
+          <p>Turn missing evidence gaps into scoped deliverables, pairing sessions, and checkpoint reviews with mentoring support.</p>
+          <div class="panel" data-fx="fluted-glass" data-fx-seed="49" data-fx-params='{"speed":0}'>
+            <div class="stage stage--fade-b">
+              <div class="at-rise fit to-edge" style="--fit-max:400px;--ax:max(24px, 50% - 200px);--ay:36px;--ay-sm:20px">
+                <div class="ui ui-panel ui-checks" data-ui="checklist">
+                  <div class="ui-checks__head">
+                    <div class="ui-title">Q1 Development plan</div>
+                    <span class="ui-spacer"></span>
+                    <div class="ui-meta" data-checks-count>3 of 4</div>
+                  </div>
+                  <div class="ui-checks__bar"><i data-checks-bar style="--k:0.75"></i></div>
+                  <ul class="ui-checks__list">
+                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Lead cross-service RFC review</span></li>
+                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Ship fault-injection test suite</span></li>
+                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Pair on L3 onboarding module</span></li>
+                    <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Run architecture brown-bag talk</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="governance" aria-labelledby="governance-h">
+    <div class="wrap grid grid--top fill">
+      <div class="span-5 split-col">
+        <h2 id="governance-h">Audit trail and employee data export</h2>
+        <p class="t-lead">Every review finalization, amendment, and privacy request writes an immutable audit event.</p>
+        <ul class="gov-facts">
+          <li><strong>No surveillance:</strong> zero keystroke, location, or screen tracking.</li>
+          <li><strong>Version locking:</strong> past reviews never re-score on rubric edits.</li>
+          <li><strong>DSAR export:</strong> unredacted JSON archive via /api/v1/privacy/export.</li>
+        </ul>
+        <div class="split-col__end"><a class="link" href="/privacy">Privacy controls</a></div>
+      </div>
+      <div class="frame frame--split frame--fill span-6 start-7" data-visual role="img" aria-label="Searchable audit log and employee DSAR export queries">
+        <div class="frame__fx" data-fx="gradient-mesh" data-fx-seed="41" data-fx-params='{"speed":0.25}'></div>
+        <div class="stage stage--fade-b">
+          <div class="at-rise fit to-edge" style="--fit-max:420px;--ax:max(32px, 50% - 210px);--ay:36px;--ay-sm:24px">
+            <div class="ui ui-panel ui-search" data-ui="search">
+              <div class="ui-search__field">
+                <svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
+                <span class="ui-search__q"><span data-search-q>privacy export</span><i class="ui-search__caret"></i></span>
+                <kbd class="ui-search__kbd">Ctrl K</kbd>
+              </div>
+              <div class="ui-search__group">AuditEvent &amp; PrivacyRequest</div>
+              <ul class="ui-search__list" data-search-list>
+                <li class="ui-search__row is-sel"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg></span><span class="ui-search__t"><b>EXPORT</b> DSAR JSON archive</span><span class="ui-search__m">200 OK</span></li>
+                <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg></span><span class="ui-search__t"><b>FINALIZE</b> ReviewVersion v1</span><span class="ui-search__m">Audit</span></li>
+                <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg></span><span class="ui-search__t"><b>CORRECTION</b> Assessment note</span><span class="ui-search__m">Logged</span></li>
+                <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg></span><span class="ui-search__t"><b>CREATE</b> RoleProfileVersion #2</span><span class="ui-search__m">Locked</span></li>
+              </ul>
+              <div class="ui-search__foot"><span><kbd>&uarr;</kbd><kbd>&darr;</kbd> to move</span><span><kbd>Enter</kbd> to open</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-band" id="faq" aria-labelledby="faq-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5">
+        <div class="section-head">
+          <h2 id="faq-h">Questions</h2>
+          <p>Ratings, AI oversight, restricted notes, and exports.</p>
+        </div>
+        <a class="link" href="/governance">Open governance</a>
+      </div>
+      <div class="faq span-6 start-7">
+        <div class="faq__item">
+          <h3>Does Stride use numeric scores?</h3>
+          <p>No. Stride uses five descriptive states including Insufficient Evidence.</p>
+        </div>
+        <div class="faq__item">
+          <h3>How does Stride check AI drafts?</h3>
+          <p>Inputs sanitize at 4,000 characters and require manager approval.</p>
+        </div>
+        <div class="faq__item">
+          <h3>Are Stride manager notes private?</h3>
+          <p>Shared notes are visible; restricted manager notes stay private.</p>
+        </div>
+        <div class="faq__item">
+          <h3>Can employees contest Stride reviews?</h3>
+          <p>Employees record clarifications, corrections, or disagreements in ReviewVersion and export JSON records anytime.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div>
+          <h2 id="close-h">Open the growth workspace</h2>
+          <p class="t-lead">Next.js 14 and PostgreSQL. Mock AI provider runs out of the box.</p>
+        </div>
+        <a class="btn btn--primary" href="/dashboard">Open workspace<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <p class="close__word" aria-hidden="true">Stride</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top">Stride</a>
+          <p class="footer__lede">Evidence-based career progression for engineering teams.</p>
+        </div>
+        <div class="span-3 start-6 footer__col">
+          <h3>Workspace</h3>
+          <ul>
+            <li><a href="/dashboard">Dashboard</a></li>
+            <li><a href="/goals">Goals and evidence</a></li>
+            <li><a href="/reviews">Review cycles</a></li>
+          </ul>
+        </div>
+        <div class="span-3 start-10 footer__col">
+          <h3>Governance</h3>
+          <ul>
+            <li><a href="/role-frameworks">Role frameworks</a></li>
+            <li><a href="/governance">AI governance</a></li>
+            <li><a href="/privacy">Data export</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__legal">
+        <nav class="footer__pages" aria-label="Site pages"><a href="/explore">Explore</a><a href="/pricing">Pricing</a><a href="/docs">Docs</a><a href="/about">About</a><a href="/contact">Contact</a><a href="https://github.com/vbhvx/Stride">GitHub</a></nav>
+        <span>&copy; 2026 Stride &nbsp; <a href="/privacy">Privacy</a> &nbsp; <a href="/governance">Governance</a></span>
+        <div class="socials"></div>
+        <span class="credits">Product names and logos are trademarks of their owners.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="btn btn--primary" href="/dashboard">Open workspace</a>
+</nav>
+
+<script type="module" src="/assets/system.js"></script>
+<script type="module" src="/assets/motion/motion.js"></script>
+<script type="module" src="/assets/layout/layout.js"></script>
+</body>
+</html>
